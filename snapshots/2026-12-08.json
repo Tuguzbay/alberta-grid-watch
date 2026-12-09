@@ -1,5 +1,5 @@
 {
- "as_of_utc": "2026-12-08T04:00:00+00:00",
+ "as_of_utc": "2026-12-09T01:00:00+00:00",
  "scale": {
   "meta_mw": 970,
   "meta_full_mw": 1800,
@@ -12,7 +12,7 @@
  "cards": [
   {
    "id": "reliability",
-   "headline": "628 hours in 2026 when gas, hydro and storage alone fell short",
+   "headline": "632 hours in 2026 when gas, hydro and storage alone fell short",
    "verdict": "Less backup than last year"
   },
   {
