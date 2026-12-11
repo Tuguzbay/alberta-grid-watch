@@ -15,7 +15,7 @@ _Last updated: 2026-10-19._ How the project runs, what needs a hand, and the cav
 
 ## How it runs
 
-- **GitHub Actions** (`.github/workflows/daily.yml`): crons at 16:05 and 17:05 UTC. `scripts/should_run.py` lets through only the first run on or after 10:00 Mountain time that day, or a manual run. Steps:
+- **GitHub Actions** (`.github/workflows/daily.yml`): hourly cron (GitHub has started scheduled runs up to 14 hours late). `scripts/should_run.py` lets through only the first run on or after 10:00 Mountain time with no forecast issued yet that day, or a manual run. Steps:
   1. `scripts/daily.py`: AESO + weather into `hourly`, then tomorrow's forecast.
   2. `scripts/watch.py`: claim watch.
   3. `scripts/build_site.py`: the page.

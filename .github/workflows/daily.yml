@@ -1,11 +1,12 @@
 # Daily: ingest + forecast (scripts/daily.py), rebuild the claims page, commit the snapshot,
-# deploy to GitHub Pages. Two crons so one lands at 10:05 Mountain time in summer and winter;
-# scripts/should_run.py makes the other a no-op.
+# deploy to GitHub Pages. Hourly cron: GitHub has been starting scheduled runs 3 to 14 hours
+# late, and a run that lands after local midnight used to skip the day silently.
+# scripts/should_run.py lets through the first run on or after 10:00 Mountain time with no
+# forecast issued yet that day, so the rest are quick no-ops (and retries after a failure).
 name: Daily
 on:
   schedule:
-    - cron: "5 16 * * *"
-    - cron: "5 17 * * *"
+    - cron: "5 * * * *"
   workflow_dispatch:
 concurrency: daily
 jobs:
