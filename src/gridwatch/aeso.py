@@ -6,20 +6,17 @@ Auth is an `API-KEY` header. Dates are YYYY-MM-DD; records carry
 
 import os
 
-import httpx
+from gridwatch.fetch import get_json
 
 BASE_URL = "https://apimgw.aeso.ca/public"
 
 
 def _get(path: str, start: str, end: str) -> dict:
-    r = httpx.get(
+    return get_json(
         f"{BASE_URL}/{path}",
         params={"startDate": start, "endDate": end},
         headers={"API-KEY": os.environ["AESO_API_KEY"]},
-        timeout=60,
-    )
-    r.raise_for_status()
-    return r.json()["return"]
+    )["return"]
 
 
 def pool_price(start: str, end: str) -> list[dict]:
