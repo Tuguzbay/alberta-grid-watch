@@ -1,6 +1,6 @@
 """Hourly weather from Open-Meteo (free, no key, non-commercial use, <10k calls/day)."""
 
-import httpx
+from gridwatch.fetch import get_json
 
 # Load centres + the two southern wind/solar clusters (Fort Macleod, Medicine Hat).
 CITIES = {"edmonton": (53.5461, -113.4938), "calgary": (51.0447, -114.0719),
@@ -14,14 +14,11 @@ DAY_AHEAD = "_previous_day2"  # issued ~48 h before valid time, so always before
 
 def _hourly(url: str, city: str, start: str, end: str, hourly: str) -> dict:
     lat, lon = CITIES[city]
-    r = httpx.get(
+    return get_json(
         url,
         params={"latitude": lat, "longitude": lon, "start_date": start, "end_date": end,
                 "hourly": hourly, "timezone": "UTC"},
-        timeout=60,
-    )
-    r.raise_for_status()
-    return r.json()["hourly"]
+    )["hourly"]
 
 
 def history(city: str, start: str, end: str) -> dict:
