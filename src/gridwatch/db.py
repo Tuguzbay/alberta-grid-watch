@@ -15,6 +15,9 @@ CAPACITY_COLS = ["dispatchable_ac", "wind_mc", "solar_mc"]
 COLS = ["pool_price", "price_fc_2h", "load_mw", "load_fc_da", *CAPACITY_COLS,
         *WEATHER_COLS, *WEATHER_FC_COLS]
 
+# Every table in SCHEMA; each gets row level security (see the end of SCHEMA).
+TABLES = ("hourly", "forecasts", "documents", "chunks", "articles", "claims")
+
 # One row per UTC hour, so DST repeats/skips in Mountain time can't create duplicates.
 # ADD COLUMN IF NOT EXISTS lets an existing table pick up new columns.
 SCHEMA = f"""
@@ -74,7 +77,10 @@ CREATE TABLE IF NOT EXISTS claims (
     numbers jsonb NOT NULL DEFAULT '[]',
     model text NOT NULL,
     extracted_at timestamptz NOT NULL DEFAULT now()
-);"""
+);
+-- Row level security with no policies: Supabase's public Data API (anon, authenticated) gets
+-- no rows and can't write. The app connects as the tables' owner, which RLS doesn't restrict.
+{"".join(f"ALTER TABLE {t} ENABLE ROW LEVEL SECURITY;" for t in TABLES)}"""
 
 
 def connect() -> psycopg.Connection:
