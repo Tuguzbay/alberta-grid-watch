@@ -9,7 +9,7 @@ _Last updated: 2026-10-19._ How the project runs, what needs a hand, and the cav
 | Data pipeline + next-day forecasts | ✅ live, daily on GitHub Actions |
 | Claims page: 4 cards, scale strip, rule-based verdicts in plain words, light/dark | ✅ live |
 | Bills card: government's ~$200M fee cross-checked against AESO's 2026 Rate DTS ($194–198M) | ✅ live |
-| Claim watch: Haiku finds articles, claims kept only with word-for-word quotes | ✅ live since 2026-10-18 |
+| Claim watch: Haiku finds articles, claims kept only with word-for-word quotes | ⏸ paused in December 2026 (ran from 2026-10-18); resume by uncommenting `ANTHROPIC_API_KEY` in `daily.yml` |
 | Document search `/api/ask` | ✅ built, local only (not on the public page) |
 | Bill & scenario simulator | ❌ dropped, replaced by the claims page |
 
