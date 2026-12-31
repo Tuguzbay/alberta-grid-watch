@@ -17,7 +17,9 @@ jobs:
       PYTHONTZPATH: ""  # use the tzdata package, not the runner's possibly older system zoneinfo
       AESO_API_KEY: ${{ secrets.AESO_API_KEY }}
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      # Claim watch is paused: with no key, scripts/watch.py prints "skipped: no key" and passes.
+      # To resume, uncomment (the key's account needs API credit).
+      # ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
     outputs:
       run: ${{ steps.guard.outputs.run }}
       daily: ${{ steps.daily.outcome }}
